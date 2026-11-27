@@ -69,7 +69,7 @@ fun AppNavigation(
 
 //backstack Extension Function
 fun NavBackStack<NavKey>.navigateToScreenIfScreenIsNotAlreadyAtTop(
-    route: AppNavigationScreens
+    route: NavKey
 ) {
     val currentScreen = lastOrNull()
 
@@ -80,15 +80,36 @@ fun NavBackStack<NavKey>.navigateToScreenIfScreenIsNotAlreadyAtTop(
 
 private fun EntryProviderScope<NavKey>.mainScreens(backStack: NavBackStack<NavKey>, drawerState: DrawerState) {
     entry<AppNavigationScreens.ImageScreenRoute> {
-        ImageScreen(backStack = backStack)
+        ImageScreen(
+            isSelected = { inputScreen ->
+                val selected = backStack.lastOrNull()?.let{ currentScreen -> currentScreen::class == inputScreen::class }?:false
+                selected
+            },
+            navigateToScreen = { destinationScreen ->
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = destinationScreen)
+            })
     }
 
     entry<AppNavigationScreens.TextScreenRoute> {
-        TextScreen(backStack = backStack, drawerState = drawerState)
+        TextScreen(drawerState = drawerState,
+            isSelected = { inputScreen ->
+                val selected = backStack.lastOrNull()?.let{ currentScreen -> currentScreen::class == inputScreen::class }?:false
+                selected
+            },
+            navigateToScreen = { destinationScreen ->
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = destinationScreen)
+            })
     }
 
     entry<AppNavigationScreens.ButtonScreenRoute> {
-        ButtonScreen(backStack = backStack)
+        ButtonScreen(
+            isSelected = { inputScreen ->
+                val selected = backStack.lastOrNull()?.let{ currentScreen -> currentScreen::class == inputScreen::class }?:false
+                selected
+            },
+            navigateToScreen = { destinationScreen ->
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = destinationScreen)
+            })
     }
 }
 
@@ -107,7 +128,11 @@ private fun EntryProviderScope<NavKey>.otherScreens(backStack: NavBackStack<NavK
     }
 
     entry<AppNavigationScreens.TopAppBarScreenRoute> {
-        TopAppBarScreen(backStack = backStack)
+        TopAppBarScreen(navigateBack = {
+
+            backStack.removeLastOrNull()
+
+        })
     }
 
     entry<AppNavigationScreens.LazyColumnScreenRoute> {

@@ -7,14 +7,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import com.enterprise.userinterfaceelements.presentation.navigation.navigateToScreenIfScreenIsNotAlreadyAtTop
 
 
 @Composable
 fun AppBottomNavigationBar(
-    backStack: NavBackStack<NavKey>
+    isSelected: (NavKey) -> Boolean,
+    navigateToScreen: (NavKey) -> Unit
 ){
 
     //1- The Items of Bottom Nav Bar
@@ -23,12 +22,10 @@ fun AppBottomNavigationBar(
     NavigationBar {
         navItems.forEachIndexed { index, item ->
 
-            val isSelected = backStack.lastOrNull()?.let{ currentScreen -> currentScreen::class == item.route::class }?:false
-
             NavigationBarItem(
-                selected = isSelected,
+                selected = isSelected(item.route),
                 onClick = {
-                    backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = item.route)
+                    navigateToScreen(item.route)
                 },
                 icon = { Icon(painter = painterResource(item.iconResourceId),
                     contentDescription = stringResource( item.titleResourceId)) },

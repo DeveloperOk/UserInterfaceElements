@@ -68,7 +68,16 @@ fun AppModalNavigationDrawer(
         modifier = Modifier.fillMaxSize(),
         drawerState = drawerState,
         gesturesEnabled = !drawerLocked.value,
-        drawerContent = { DrawerOfModalNavigationDrawer(scope = scope, drawerState = drawerState, backStack = backStack) },
+        drawerContent = { DrawerOfModalNavigationDrawer(scope = scope, drawerState = drawerState,
+            isSelected = { inputScreen ->
+                val selected = backStack.lastOrNull()?.let{ currentScreen ->  currentScreen::class == inputScreen::class}?:false
+                selected
+            },
+            navigateToScreen = { destinationScreen ->
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = destinationScreen)
+            }
+        )
+        },
         content = { ContentOfModalNavigationDrawer(backStack = backStack, drawerLocked = drawerLocked, drawerState = drawerState,activityFinisher = activityFinisher) })
 
 }
@@ -77,7 +86,8 @@ fun AppModalNavigationDrawer(
 fun DrawerOfModalNavigationDrawer(
     scope: CoroutineScope,
     drawerState: DrawerState,
-    backStack: NavBackStack<NavKey>
+    isSelected: (NavKey) -> Boolean,
+    navigateToScreen: (NavKey) -> Unit,
 ) {
 
 
@@ -92,190 +102,190 @@ fun DrawerOfModalNavigationDrawer(
             .verticalScroll(rememberScrollState())
     ){
 
-        AppDrawerItem(selected = AppNavigationScreens.DialogScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.DialogScreenRoute),
             title = stringResource(id = R.string.drawer_item_dialog),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DialogScreenRoute)
+                navigateToScreen(AppNavigationScreens.DialogScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.TabsScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.TabsScreenRoute),
             title = stringResource(id = R.string.drawer_item_tabs),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TabsScreenRoute)
+                navigateToScreen(AppNavigationScreens.TabsScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.CanvasScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.CanvasScreenRoute),
             title = stringResource(id = R.string.drawer_item_canvas),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.CanvasScreenRoute)
+                navigateToScreen(AppNavigationScreens.CanvasScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.AndroidViewScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.AndroidViewScreenRoute),
             title = stringResource(id = R.string.drawer_item_android_view),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.AndroidViewScreenRoute)
+                navigateToScreen(AppNavigationScreens.AndroidViewScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.SnackbarScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.SnackbarScreenRoute),
             title = stringResource(id = R.string.drawer_item_snackbar),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.SnackbarScreenRoute)
+                navigateToScreen(AppNavigationScreens.SnackbarScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.PullToRefreshBoxScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.PullToRefreshBoxScreenRoute),
             title = stringResource(id = R.string.drawer_item_pull_to_refresh_box),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.PullToRefreshBoxScreenRoute)
+                navigateToScreen(AppNavigationScreens.PullToRefreshBoxScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.LazyGridScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.LazyGridScreenRoute),
             title = stringResource(id = R.string.drawer_item_lazy_grid),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.LazyGridScreenRoute)
+                navigateToScreen(AppNavigationScreens.LazyGridScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.DropdownMenuScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.DropdownMenuScreenRoute),
             title = stringResource(id = R.string.drawer_item_dropdown_menu),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DropdownMenuScreenRoute)
+                navigateToScreen(AppNavigationScreens.DropdownMenuScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.TextFieldScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.TextFieldScreenRoute),
             title = stringResource(id = R.string.drawer_item_textfield),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TextFieldScreenRoute)
+                navigateToScreen(AppNavigationScreens.TextFieldScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.ImageScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.ImageScreenRoute),
             title = stringResource(id = R.string.drawer_item_image),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ImageScreenRoute)
+                navigateToScreen(AppNavigationScreens.ImageScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.TextScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.TextScreenRoute),
             title = stringResource(id = R.string.drawer_item_text),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TextScreenRoute)
+                navigateToScreen(AppNavigationScreens.TextScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.ButtonScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.ButtonScreenRoute),
             title = stringResource(id = R.string.drawer_item_button),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ButtonScreenRoute)
+                navigateToScreen(AppNavigationScreens.ButtonScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.TopAppBarScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.TopAppBarScreenRoute),
             title = stringResource(id = R.string.drawer_item_top_app_bar),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TopAppBarScreenRoute)
+                navigateToScreen(AppNavigationScreens.TopAppBarScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.LazyColumnScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.LazyColumnScreenRoute),
             title = stringResource(id = R.string.drawer_item_lazy_column),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.LazyColumnScreenRoute)
+                navigateToScreen(AppNavigationScreens.LazyColumnScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.DateAndTimePickersScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.DateAndTimePickersScreenRoute),
             title = stringResource(id = R.string.drawer_item_date_and_time_pickers),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DateAndTimePickersScreenRoute)
+                navigateToScreen(AppNavigationScreens.DateAndTimePickersScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.PagerScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.PagerScreenRoute),
             title = stringResource(id = R.string.drawer_item_pager),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.PagerScreenRoute)
+                navigateToScreen(AppNavigationScreens.PagerScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.BadgedBoxScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.BadgedBoxScreenRoute),
             title = stringResource(id = R.string.drawer_item_badged_box),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.BadgedBoxScreenRoute)
+                navigateToScreen(AppNavigationScreens.BadgedBoxScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.ConstraintLayoutScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.ConstraintLayoutScreenRoute),
             title = stringResource(id = R.string.drawer_item_constraint_layout),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ConstraintLayoutScreenRoute)
+                navigateToScreen(AppNavigationScreens.ConstraintLayoutScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.BottomSheetScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.BottomSheetScreenRoute),
             title = stringResource(id = R.string.drawer_item_bottom_sheet),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.BottomSheetScreenRoute)
+                navigateToScreen(AppNavigationScreens.BottomSheetScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.ProgressIndicatorScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.ProgressIndicatorScreenRoute),
             title = stringResource(id = R.string.drawer_item_progress_indicator),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ProgressIndicatorScreenRoute)
+                navigateToScreen(AppNavigationScreens.ProgressIndicatorScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
         Spacer(modifier = Modifier.height(5.dp))
 
-        AppDrawerItem(selected = AppNavigationScreens.VariousElementsScreenRoute == backStack.lastOrNull(),
+        AppDrawerItem(selected = isSelected(AppNavigationScreens.VariousElementsScreenRoute),
             title = stringResource(id = R.string.drawer_item_various_elements),
             onClick = {
-                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.VariousElementsScreenRoute)
+                navigateToScreen(AppNavigationScreens.VariousElementsScreenRoute)
                 scope.launch { drawerState.close() }
             })
 

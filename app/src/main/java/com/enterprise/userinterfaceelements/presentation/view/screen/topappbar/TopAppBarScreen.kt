@@ -10,23 +10,19 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.navigation3.runtime.NavBackStack
-import androidx.navigation3.runtime.NavKey
 import com.enterprise.userinterfaceelements.R
 import com.enterprise.userinterfaceelements.presentation.view.components.topappbar.AppTopAppBar
-import kotlinx.coroutines.launch
 
 @Composable
-fun TopAppBarScreen(backStack: NavBackStack<NavKey>) {
+fun TopAppBarScreen(navigateBack: () -> Unit) {
 
     Scaffold(modifier = Modifier.fillMaxSize(),
-        topBar = { TopAppBarScreenTopAppBar(backStack = backStack) }
+        topBar = { TopAppBarScreenTopAppBar(navigateBack = navigateBack) }
     ) { innerPadding ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -41,7 +37,7 @@ fun TopAppBarScreen(backStack: NavBackStack<NavKey>) {
 }
 
 @Composable
-fun TopAppBarScreenTopAppBar(backStack: NavBackStack<NavKey>) {
+fun TopAppBarScreenTopAppBar(navigateBack: () -> Unit) {
 
     AppTopAppBar(title = {
         Text(text = stringResource(R.string.top_app_bar_screen_app_top_app_bar_title),
@@ -49,7 +45,7 @@ fun TopAppBarScreenTopAppBar(backStack: NavBackStack<NavKey>) {
             textAlign = TextAlign.Center)},
         navigationIcon = {
             IconButton(onClick = {
-                backStack.removeLastOrNull()
+                navigateBack()
             }){ Icon(painter = painterResource(R.drawable.baseline_arrow_back_24), contentDescription = "Arrow Back") } },
         modifier = Modifier.fillMaxWidth()/*.systemBarsPadding()*/)
 

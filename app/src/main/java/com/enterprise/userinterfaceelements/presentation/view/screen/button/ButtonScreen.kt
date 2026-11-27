@@ -5,11 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.enterprise.userinterfaceelements.presentation.view.components.button.AppElevatedButton
 import com.enterprise.userinterfaceelements.presentation.view.components.button.AppFilledButton
@@ -20,10 +18,11 @@ import com.enterprise.userinterfaceelements.presentation.view.components.navigat
 
 
 @Composable
-fun ButtonScreen(backStack: NavBackStack<NavKey>) {
+fun ButtonScreen(isSelected: (NavKey) -> Boolean,
+                 navigateToScreen: (NavKey) -> Unit) {
 
     Scaffold(modifier = Modifier.fillMaxSize(),
-        bottomBar = { AppBottomNavigationBar(backStack = backStack) }
+        bottomBar = { AppBottomNavigationBar(isSelected = isSelected, navigateToScreen = navigateToScreen) }
     ) { innerPadding ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
