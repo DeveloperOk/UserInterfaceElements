@@ -95,7 +95,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.DialogScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_dialog),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.DialogScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DialogScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -104,7 +104,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.TabsScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_tabs),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.TabsScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TabsScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -113,7 +113,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.CanvasScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_canvas),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.CanvasScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.CanvasScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -122,7 +122,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.AndroidViewScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_android_view),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.AndroidViewScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.AndroidViewScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -131,7 +131,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.SnackbarScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_snackbar),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.SnackbarScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.SnackbarScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -140,7 +140,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.PullToRefreshBoxScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_pull_to_refresh_box),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.PullToRefreshBoxScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.PullToRefreshBoxScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -149,7 +149,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.LazyGridScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_lazy_grid),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.LazyGridScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.LazyGridScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -158,7 +158,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.DropdownMenuScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_dropdown_menu),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.DropdownMenuScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DropdownMenuScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -167,7 +167,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.TextFieldScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_textfield),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.TextFieldScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TextFieldScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -176,7 +176,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.ImageScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_image),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.ImageScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ImageScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -185,7 +185,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.TextScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_text),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.TextScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TextScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -194,7 +194,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.ButtonScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_button),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.ButtonScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ButtonScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -203,7 +203,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.TopAppBarScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_top_app_bar),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.TopAppBarScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TopAppBarScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -212,7 +212,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.LazyColumnScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_lazy_column),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.LazyColumnScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.LazyColumnScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -221,7 +221,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.DateAndTimePickersScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_date_and_time_pickers),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.DateAndTimePickersScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.DateAndTimePickersScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -230,7 +230,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.PagerScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_pager),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.PagerScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.PagerScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -239,7 +239,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.BadgedBoxScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_badged_box),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.BadgedBoxScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.BadgedBoxScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -248,7 +248,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.ConstraintLayoutScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_constraint_layout),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.ConstraintLayoutScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ConstraintLayoutScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -257,7 +257,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.BottomSheetScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_bottom_sheet),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.BottomSheetScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.BottomSheetScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -266,7 +266,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.ProgressIndicatorScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_progress_indicator),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.ProgressIndicatorScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.ProgressIndicatorScreenRoute)
                 scope.launch { drawerState.close() }
             })
 
@@ -275,7 +275,7 @@ fun DrawerOfModalNavigationDrawer(
         AppDrawerItem(selected = AppNavigationScreens.VariousElementsScreenRoute == backStack.lastOrNull(),
             title = stringResource(id = R.string.drawer_item_various_elements),
             onClick = {
-                navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.VariousElementsScreenRoute)
+                backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.VariousElementsScreenRoute)
                 scope.launch { drawerState.close() }
             })
 

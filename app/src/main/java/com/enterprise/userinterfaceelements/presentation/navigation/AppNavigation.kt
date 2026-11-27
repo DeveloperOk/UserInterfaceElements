@@ -67,21 +67,15 @@ fun AppNavigation(
 
 }
 
-fun navigateToScreenIfScreenIsNotAlreadyAtTop(
-    backStack: NavBackStack<NavKey>,
+//backstack Extension Function
+fun NavBackStack<NavKey>.navigateToScreenIfScreenIsNotAlreadyAtTop(
     route: AppNavigationScreens
 ) {
+    val currentScreen = lastOrNull()
 
-    if(backStack.lastOrNull() == null){
-
-        backStack.add(route)
-
-    }else if(backStack.lastOrNull()!!::class != route::class){
-
-        backStack.add(route)
-
+    if ((currentScreen == null) || (currentScreen::class != route::class)) {
+        add(route)
     }
-
 }
 
 private fun EntryProviderScope<NavKey>.mainScreens(backStack: NavBackStack<NavKey>, drawerState: DrawerState) {
@@ -106,7 +100,7 @@ private fun EntryProviderScope<NavKey>.otherScreens(backStack: NavBackStack<NavK
     entry<AppNavigationScreens.SplashScreenRoute> {
         SplashScreen(drawerLocked = drawerLocked, navigateToMainScreen = {
 
-            navigateToScreenIfScreenIsNotAlreadyAtTop(backStack = backStack, route = AppNavigationScreens.TextScreenRoute)
+            backStack.navigateToScreenIfScreenIsNotAlreadyAtTop(route = AppNavigationScreens.TextScreenRoute)
             backStack.removeAt(0)
 
         })
