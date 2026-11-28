@@ -47,6 +47,7 @@ fun AppBottomNavigationBar(
             val isItemSelected = isSelected(item.route)
 
             AppNavigationBarItem(
+                modifier = Modifier.weight(1F),
                 selected = isItemSelected,
                 onClick = {
                     navigateToScreen(item.route)
@@ -72,14 +73,16 @@ fun AppBottomNavigationBar(
 
 
 @Composable
-fun AppNavigationBarItem(selected: Boolean,
+fun AppNavigationBarItem(
+    modifier: Modifier,
+    selected: Boolean,
     onClick: () -> Unit,
     icon: @Composable (() -> Unit),
     label: @Composable (() -> Unit)){
 
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier.clickable{
+        modifier = modifier.clickable{
             onClick()
         }
         ){
